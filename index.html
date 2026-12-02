@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="3sCGxQMsgKL8AfselrK3Y4nYBHWYjf7Af1e7hR-f0sU" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary, Hourly Wage &amp; Savings Rate Calculator — FinMath Tools</title>
+  <meta name="description" content="Convert annual salary to hourly, daily, weekly, and monthly pay after taxes, and calculate your exact monthly savings rate." />
+  <meta property="og:title" content="Salary, Hourly Wage & Savings Rate Calculator" />
+  <meta property="og:description" content="Convert between hourly and annual pay, estimate net take-home income, and calculate your savings rate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gazozzy.github.io/salary-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Salary, Hourly Wage & Savings Rate Calculator",
+    "url": "https://gazozzy.github.io/salary-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Convert between hourly, weekly, monthly, and annual pay, apply an effective tax rate, and calculate your net savings rate."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you convert an annual salary to an hourly wage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide your annual salary by the total number of working hours per year. For a standard full-time schedule of 40 hours per week and 52 weeks per year (2,080 hours), divide your annual pay by 2,080."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a good Savings Rate percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 15% to 20% net savings rate is widely considered solid for traditional retirement timelines. People pursuing early retirement (FIRE) typically target 35% to 60% or higher."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I calculate savings rate on gross or net income?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using net (after-tax) take-home pay is usually more practical for monthly budgeting because it reflects the actual cash you control after taxes are deducted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I take unpaid time off during the year?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simply reduce the 'Weeks Worked per Year' input (for example, from 52 to 48 or 50 weeks) to see your true annualized earnings and hourly equivalent."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topnav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav .brand {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-right: auto;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .topnav a.nav-link {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .topnav a.nav-link:hover { color: var(--text); border-color: var(--border); }
+    .topnav a.nav-link.active { color: #0f172a; background: var(--accent); }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .section-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero-result {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .hero-result .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-result .value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+    .hero-result .sub { font-size: 0.88rem; color: var(--accent-2); margin-top: 6px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 500px) { .stats { grid-template-columns: 1fr; } }
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .stat-box .s-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .bar-wrap { margin-bottom: 18px; }
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .bar {
+      height: 12px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-exp { background: var(--danger); height: 100%; }
+    .bar-sav { background: var(--accent-2); height: 100%; }
+    .table-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .content-section { margin-top: 28px; }
+    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    @media (max-width: 700px) { .formula-grid { grid-template-columns: 1fr; } }
+    .formula-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 6px; }
+    .formula-box code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    details {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 1.2rem; font-weight: 700; margin-left: 12px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; margin-bottom: 0; color: var(--muted); font-size: 0.9rem; }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav">
+      <a href="https://gazozzy.github.io/" class="brand">FinMath Tools</a>
+      <a href="https://gazozzy.github.io/" class="nav-link">All Tools</a>
+      <a href="https://gazozzy.github.io/compound-calculator/" class="nav-link">Compound</a>
+      <a href="https://gazozzy.github.io/fire-calculator/" class="nav-link">FIRE</a>
+      <a href="https://gazozzy.github.io/salary-calculator/" class="nav-link active">Salary</a>
+    </nav>
+
+    <header>
+      <h1>Salary, Hourly Wage &amp; Savings Rate Calculator</h1>
+      <p>Convert your pay across hourly, monthly, and annual schedules after taxes—and measure your true monthly savings rate.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+              <option value="£">GBP (£)</option>
+              <option value="₺">TRY (₺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="freq">Pay Input Frequency</label>
+            <select id="freq">
+              <option value="annual">Annual Salary</option>
+              <option value="monthly">Monthly Pay</option>
+              <option value="biweekly">Bi-Weekly Pay</option>
+              <option value="weekly">Weekly Pay</option>
+              <option value="hourly">Hourly Wage</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Pay Amount (Gross)</label>
+          <input type="number" id="amount" value="75000" min="0" step="500" />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="hours">Hours / Week</label>
+            <input type="number" id="hours" value="40" min="1" max="120" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="weeks">Weeks / Year</label>
+            <input type="number" id="weeks" value="52" min="1" max="52" step="1" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <div class="section-tag">Taxes &amp; Savings Rate</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="tax">Effective Tax Rate (%)</label>
+            <input type="number" id="tax" value="22" min="0" max="80" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="expenses">Monthly Living Expenses</label>
+            <input type="number" id="expenses" value="3200" min="0" step="100" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-result">
+          <div class="label">Estimated Net Take-Home (Monthly)</div>
+          <div class="value" id="hero-net">$0</div>
+          <div class="sub" id="hero-sub">Net Savings Rate: 0% ($0 / mo saved)</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="s-label">Net Hourly Rate</div>
+            <div class="s-val" id="stat-hourly">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Annual Savings</div>
+            <div class="s-val" id="stat-ann-sav">$0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-label">Savings Rate</div>
+            <div class="s-val" id="stat-rate">0%</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-labels">
+            <span id="lbl-exp">Expenses: 50%</span>
+            <span id="lbl-sav">Savings: 50%</span>
+          </div>
+          <div class="bar">
+            <div class="bar-exp" id="bar-exp" style="width: 50%"></div>
+            <div class="bar-sav" id="bar-sav" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Gross Pay</th>
+                <th>Net Take-Home</th>
+              </tr>
+            </thead>
+            <tbody id="breakdown-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section class="card content-section">
+      <h2>How Wage Conversion &amp; Savings Rate Work</h2>
+      <p>
+        Comparing a salaried job offer against an hourly contract requires normalizing both numbers to the same annual working hours. Knowing your <strong>Net Hourly Rate</strong> also helps you evaluate purchases in terms of real hours of your life.
+      </p>
+      <div class="formula-grid">
+        <div class="formula-box">
+          <h3>Hourly to Annual Equivalence</h3>
+          <code>Annual Pay = Hourly Wage × Hours/Week × Weeks/Year</code>
+          <p>Standard full-time work (40 hrs × 52 wks) equals 2,080 hours per year.</p>
+        </div>
+        <div class="formula-box">
+          <h3>Net Savings Rate</h3>
+          <code>Savings Rate = (Net Monthly Pay − Expenses) / Net Monthly Pay</code>
+          <p>Your savings rate is the single strongest driver of how quickly you reach financial independence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How do you convert an annual salary to an hourly wage?</summary>
+          <p>Divide your annual salary by total annual work hours (Hours per Week × Weeks per Year). At 40 hours/week for 52 weeks, dividing annual pay by 2,080 gives your exact hourly equivalent.</p>
+        </details>
+        <details>
+          <summary>What should I enter for Effective Tax Rate (%)?</summary>
+          <p>Use your total combined tax rate (income tax, social security/payroll taxes, and local taxes) divided by gross pay—not just your top marginal tax bracket. If you want to enter already-taxed net income, simply set Tax Rate to 0%.</p>
+        </details>
+        <details>
+          <summary>How does my monthly savings translate into long-term wealth?</summary>
+          <p>Take your calculated monthly savings and plug it into our <a href="https://gazozzy.github.io/compound-calculator/" style="color: var(--accent);">Compound Growth Simulator</a> or <a href="https://gazozzy.github.io/fire-calculator/" style="color: var(--accent);">FIRE Simulator</a> to see how fast it compounds over 10–30 years.</p>
+        </details>
+        <details>
+          <summary>Why is my daily rate based on 5 workdays per week?</summary>
+          <p>For standard schedules, daily pay is calculated as Weekly Pay divided by 5 working days so you can accurately compare full-time roles with daily consulting rates.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p><a href="https://gazozzy.github.io/">FinMath Tools</a> · <a href="https://gazozzy.github.io/privacy.html">Privacy Policy &amp; Disclaimer</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const els = {
+      currency: document.getElementById("currency"),
+      freq: document.getElementById("freq"),
+      amount: document.getElementById("amount"),
+      hours: document.getElementById("hours"),
+      weeks: document.getElementById("weeks"),
+      tax: document.getElementById("tax"),
+      expenses: document.getElementById("expenses"),
+      heroNet: document.getElementById("hero-net"),
+      heroSub: document.getElementById("hero-sub"),
+      statHourly: document.getElementById("stat-hourly"),
+      statAnnSav: document.getElementById("stat-ann-sav"),
+      statRate: document.getElementById("stat-rate"),
+      lblExp: document.getElementById("lbl-exp"),
+      lblSav: document.getElementById("lbl-sav"),
+      barExp: document.getElementById("bar-exp"),
+      barSav: document.getElementById("bar-sav"),
+      tbody: document.getElementById("breakdown-body")
+    };
+
+    function fmt(val, sym, dec = 0) {
+      if (!isFinite(val)) return "N/A";
+      const sign = val < 0 ? "-" : "";
+      return sign + sym + Math.abs(val).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function calculate() {
+      const sym = els.currency.value;
+      const freq = els.freq.value;
+      const amount = Math.max(0, parseFloat(els.amount.value) || 0);
+      const hours = Math.max(1, parseFloat(els.hours.value) || 40);
+      const weeks = Math.max(1, Math.min(52, parseFloat(els.weeks.value) || 52));
+      const tax = Math.max(0, Math.min(80, parseFloat(els.tax.value) || 0)) / 100;
+      const expenses = Math.max(0, parseFloat(els.expenses.value) || 0);
+
+      const hoursPerYear = hours * weeks;
+      let grossAnnual = 0;
+
+      if (freq === "annual") grossAnnual = amount;
+      else if (freq === "monthly") grossAnnual = amount * 12;
+      else if (freq === "biweekly") grossAnnual = amount * 26;
+      else if (freq === "weekly") grossAnnual = amount * weeks;
+      else if (freq === "hourly") grossAnnual = amount * hoursPerYear;
+
+      const netAnnual = grossAnnual * (1 - tax);
+      const netMonthly = netAnnual / 12;
+      const netHourly = netAnnual / hoursPerYear;
+      const monthlySavings = netMonthly - expenses;
+      const annualSavings = monthlySavings * 12;
+      const savingsRate = netMonthly > 0 ? (monthlySavings / netMonthly) * 100 : 0;
+
+      els.heroNet.textContent = fmt(netMonthly, sym) + " / mo";
+      if (monthlySavings >= 0) {
+        els.heroSub.style.color = "var(--accent-2)";
+        els.heroSub.textContent = `Monthly Savings: ${fmt(monthlySavings, sym)} (${savingsRate.toFixed(1)}% savings rate)`;
+      } else {
+        els.heroSub.style.color = "var(--danger)";
+        els.heroSub.textContent = `Monthly Deficit: ${fmt(monthlySavings, sym)} (expenses exceed net pay)`;
+      }
+
+      els.statHourly.textContent = fmt(netHourly, sym, 2);
+      els.statAnnSav.textContent = fmt(annualSavings, sym);
+      els.statRate.textContent = savingsRate.toFixed(1) + "%";
+
+      const expPct = netMonthly > 0 ? Math.max(0, Math.min(100, (expenses / netMonthly) * 100)) : 100;
+      const savPct = 100 - expPct;
+      els.barExp.style.width = expPct.toFixed(1) + "%";
+      els.barSav.style.width = savPct.toFixed(1) + "%";
+      els.lblExp.textContent = `Expenses: ${expPct.toFixed(0)}%`;
+      els.lblSav.textContent = `Savings: ${savPct.toFixed(0)}%`;
+
+      const rows = [
+        { label: "Hourly", g: grossAnnual / hoursPerYear, n: netHourly, d: 2 },
+        { label: "Daily (5-day wk)", g: (grossAnnual / weeks) / 5, n: (netAnnual / weeks) / 5, d: 2 },
+        { label: "Weekly", g: grossAnnual / weeks, n: netAnnual / weeks, d: 0 },
+        { label: "Bi-Weekly", g: grossAnnual / 26, n: netAnnual / 26, d: 0 },
+        { label: "Monthly", g: grossAnnual / 12, n: netMonthly, d: 0 },
+        { label: "Annual", g: grossAnnual, n: netAnnual, d: 0 }
+      ];
+
+      els.tbody.innerHTML = rows.map(r => `<tr>
+        <td>${r.label}</td>
+        <td>${fmt(r.g, sym, r.d)}</td>
+        <td><strong>${fmt(r.n, sym, r.d)}</strong></td>
+      </tr>`).join("");
+    }
+
+    Object.values(els).forEach(el => {
+      if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      }
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
