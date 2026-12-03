@@ -263,21 +263,27 @@
       margin-top: 36px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 12px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <nav class="topnav">
-      <a href="https://gazozzy.github.io/" class="brand">FinMath Tools</a>
-      <a href="https://gazozzy.github.io/" class="nav-link">All Tools</a>
-      <a href="https://gazozzy.github.io/compound-calculator/" class="nav-link">Compound</a>
-      <a href="https://gazozzy.github.io/fire-calculator/" class="nav-link">FIRE</a>
-      <a href="https://gazozzy.github.io/salary-calculator/" class="nav-link active">Salary</a>
+      <a href="/" class="brand" style="padding:0; border:none; color:var(--text); text-decoration:none; font-size:0.95rem; font-weight:800;">FinMath Tools</a>
+      <a href="/" class="nav-link">All Tools</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/contact.html" class="nav-link">Contact</a>
     </nav>
 
     <header>
@@ -432,7 +438,13 @@
     </section>
 
     <footer>
-      <p>&copy; 2026 <a href="https://gazozzy.github.io/">FinMath Tools</a> &middot; <a href="https://gazozzy.github.io/about.html">About</a> &middot; <a href="https://gazozzy.github.io/contact.html">Contact</a> &middot; <a href="https://gazozzy.github.io/privacy.html">Privacy Policy</a> &middot; <a href="https://gazozzy.github.io/terms.html">Terms of Service</a></p>
+      <span>&copy; 2026 FinMath Tools</span>
+      <div>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
     </footer>
   </div>
 
