@@ -7,7 +7,7 @@
   <title>Salary, Hourly Wage &amp; Savings Rate Calculator — FinMath Tools</title>
   <meta name="description" content="Convert annual salary to hourly, daily, weekly, and monthly pay after taxes, and calculate your exact monthly savings rate." />
   <link rel="canonical" href="https://usefinmath.com/salary-calculator/" />
-  <meta property="og:title" content="Salary, Hourly Wage &amp; Savings Rate Calculator" />
+  <meta property="og:title" content="Salary, Hourly Wage &amp; Savings Rate Calculator — FinMath Tools" />
   <meta property="og:description" content="Convert between hourly and annual pay, estimate net take-home income, and calculate your savings rate." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://usefinmath.com/salary-calculator/" />
@@ -34,7 +34,7 @@
         "name": "How do you convert an annual salary to an hourly wage?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Divide your annual salary by the total number of working hours per year. For a standard full-time schedule of 40 hours per week and 52 weeks per year (2,080 hours), divide your annual pay by 2,080."
+          "text": "Divide your annual salary by the total number of working hours per year (Hours per Week multiplied by Weeks per Year). For a standard full-time schedule of 40 hours per week and 52 weeks per year (2,080 hours), divide your annual pay by 2,080."
         }
       },
       {
@@ -42,7 +42,7 @@
         "name": "What is a good Savings Rate percentage?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A 15% to 20% net savings rate is widely considered solid for traditional retirement timelines. People pursuing early retirement (FIRE) typically target 35% to 60% or higher."
+          "text": "A 15% to 20% net savings rate is widely considered solid for traditional retirement timelines in your 60s. People pursuing early retirement (FIRE) typically target 35% to 50% or higher."
         }
       },
       {
@@ -50,7 +50,23 @@
         "name": "Should I calculate savings rate on gross or net income?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Using net (after-tax) take-home pay is usually more practical for monthly budgeting because it reflects the actual cash you control after taxes are deducted."
+          "text": "Using net (after-tax) take-home pay is usually more practical for monthly budgeting because it reflects the actual cash you control after taxes are deducted. If you contribute to a pre-tax 401(k) or pension, add those pre-tax savings to both your savings and net income for a complete picture."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I enter for Effective Tax Rate (%)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter your total combined tax rate (federal/national income tax, payroll/social security taxes, and state or local taxes) divided by gross pay—not just your top marginal tax bracket. If you want to enter already-taxed net income, set Tax Rate to 0%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between bi-weekly and semi-monthly pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bi-weekly pay means receiving a paycheck every two weeks (26 paychecks per year), which creates two months each year with three paychecks. Semi-monthly pay means receiving a paycheck twice a month on fixed dates like the 1st and 15th (24 paychecks per year)."
         }
       },
       {
@@ -58,7 +74,7 @@
         "name": "What if I take unpaid time off during the year?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Simply reduce the 'Weeks Worked per Year' input (for example, from 52 to 48 or 50 weeks) to see your true annualized earnings and hourly equivalent."
+          "text": "Simply reduce the 'Weeks / Year' input (for example, from 52 to 48 or 50 weeks) to see your true annualized earnings and hourly equivalent."
         }
       }
     ]
@@ -75,6 +91,7 @@
       --accent: #38bdf8;
       --accent-2: #22c55e;
       --danger: #f43f5e;
+      --warn: #f59e0b;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -84,6 +101,7 @@
       color: var(--text);
       line-height: 1.6;
       padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 960px; margin: 0 auto; }
     .topnav {
@@ -217,18 +235,25 @@
     th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); }
     th:first-child, td:first-child { text-align: left; }
     th { background: var(--card-2); color: var(--muted); }
+
+    /* Editorial & Educational Sections */
     .content-section { margin-top: 28px; }
-    .content-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    .content-section h2 { font-size: 1.32rem; margin-bottom: 12px; color: var(--text); }
+    .content-section h3 { font-size: 1.02rem; margin-top: 18px; margin-bottom: 8px; color: var(--accent); }
     .content-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .content-section p strong, .content-section li strong { color: var(--text); }
+    .content-section a { color: var(--accent); text-decoration: none; }
+    .content-section a:hover { text-decoration: underline; }
+
     .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
     @media (max-width: 700px) { .formula-grid { grid-template-columns: 1fr; } }
     .formula-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 16px;
     }
-    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 6px; }
+    .formula-box h3 { font-size: 0.95rem; color: var(--accent); margin-top: 0; margin-bottom: 6px; }
     .formula-box code {
       display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -240,6 +265,102 @@
       margin: 8px 0;
       overflow-x: auto;
     }
+
+    .life-hours-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 0.89rem;
+      color: #cbd5e1;
+    }
+    .life-hours-box strong { color: var(--text); }
+
+    /* Quick Hourly-to-Annual Reference Table */
+    .conv-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .conv-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .conv-table th, .conv-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .conv-table th { background: var(--card-2); color: var(--text); font-weight: 600; }
+    .conv-table td:first-child { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .conv-table th.num, .conv-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .conv-table td.net { text-align: right; color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .conv-table tr:last-child td { border-bottom: none; }
+
+    /* 3-Tier Savings Rate Strip */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 740px) { .tier-grid { grid-template-columns: 1fr; } }
+    .tier-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .tier-card.t1 { border-top-color: var(--warn); }
+    .tier-card.t2 { border-top-color: var(--accent); }
+    .tier-card.t3 { border-top-color: var(--accent-2); }
+    .t-pct { font-size: 1.18rem; font-weight: 800; margin-bottom: 4px; }
+    .tier-card.t1 .t-pct { color: var(--warn); }
+    .tier-card.t2 .t-pct { color: var(--accent); }
+    .tier-card.t3 .t-pct { color: var(--accent-2); }
+    .t-name { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .tier-card p { font-size: 0.85rem; margin-bottom: 0; line-height: 1.48; }
+
+    /* 4 Paycheck Blind Spots 2x2 Grid */
+    .blind-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .blind-grid { grid-template-columns: 1fr; } }
+    .blind-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .blind-card h3 { margin-top: 0; color: var(--text); font-size: 0.96rem; margin-bottom: 6px; }
+    .blind-card p { font-size: 0.87rem; margin-bottom: 0; line-height: 1.5; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+    .related-card {
+      display: block;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease;
+    }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card strong { display: block; color: var(--accent); font-size: 0.93rem; margin-bottom: 4px; }
+    .related-card span { display: block; color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     details {
       background: var(--card-2);
@@ -271,17 +392,13 @@
       color: var(--muted);
       font-size: 0.82rem;
     }
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      margin-left: 12px;
-    }
+    footer a { color: var(--accent); text-decoration: none; margin-left: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <nav class="topnav">
-      <a href="/" class="brand" style="padding:0; border:none; color:var(--text); text-decoration:none; font-size:0.95rem; font-weight:800;">FinMath Tools</a>
+      <a href="/" class="brand">FinMath Tools</a>
       <a href="/" class="nav-link">All Tools</a>
       <a href="/about.html" class="nav-link">About</a>
       <a href="/contact.html" class="nav-link">Contact</a>
@@ -398,20 +515,122 @@
     </div>
 
     <section class="card content-section">
-      <h2>How Wage Conversion &amp; Savings Rate Work</h2>
+      <h2>How Wage Conversion &amp; Net Savings Rate Work</h2>
       <p>
-        Comparing a salaried job offer against an hourly contract requires normalizing both numbers to the same annual working hours. Knowing your <strong>Net Hourly Rate</strong> also helps you evaluate purchases in terms of real hours of your life.
+        Comparing a salaried offer against an hourly contract requires normalizing both figures to the same annual working hours. Converting your salary into an exact <strong>Net Hourly Rate</strong> also transforms how you judge discretionary spending.
       </p>
+
       <div class="formula-grid">
         <div class="formula-box">
           <h3>Hourly to Annual Equivalence</h3>
           <code>Annual Pay = Hourly Wage × Hours/Week × Weeks/Year</code>
-          <p>Standard full-time work (40 hrs × 52 wks) equals 2,080 hours per year.</p>
+          <p>Standard full-time work (40 hrs × 52 wks) equals <strong>2,080 hours/year</strong>—a quick shortcut is doubling your hourly wage to get approximate annual pay in thousands (e.g., $35/hr ≈ $72,800/yr).</p>
         </div>
         <div class="formula-box">
           <h3>Net Savings Rate</h3>
-          <code>Savings Rate = (Net Monthly Pay − Expenses) / Net Monthly Pay</code>
-          <p>Your savings rate is the single strongest driver of how quickly you reach financial independence.</p>
+          <code>Savings Rate = (Net Monthly Pay − Expenses) ÷ Net Monthly Pay</code>
+          <p>Measures the exact share of take-home cash you keep to build wealth, pay down debt, or fund Financial Independence.</p>
+        </div>
+      </div>
+
+      <div class="life-hours-box">
+        <strong>The "Hours of Your Life" Test (Default $75,000 Scenario):</strong> At $75,000 gross and a 22% effective tax rate, your net take-home pay is <strong>$4,875/month</strong>, or <strong>$28.13/hour</strong> after taxes. That means a $1,000 impulse purchase actually costs <strong>35.6 hours</strong> of real net work—nearly a full workweek.
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Quick Hourly-to-Salary Reference Table (2,080 Hours · 22% Effective Tax)</h2>
+      <p>
+        Use this benchmark table to translate common full-time hourly wages (40 hours/week, 52 weeks/year) into gross annual pay and estimated monthly take-home cash:
+      </p>
+
+      <div class="conv-wrap">
+        <table class="conv-table">
+          <thead>
+            <tr>
+              <th>Hourly Wage</th>
+              <th class="num">Gross Annual</th>
+              <th class="num">Gross Monthly</th>
+              <th class="num">Est. Net Monthly (22% Tax)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>$20 / hr</td>
+              <td class="num">$41,600</td>
+              <td class="num">$3,467</td>
+              <td class="net">$2,704 / mo</td>
+            </tr>
+            <tr>
+              <td>$30 / hr</td>
+              <td class="num">$62,400</td>
+              <td class="num">$5,200</td>
+              <td class="net">$4,056 / mo</td>
+            </tr>
+            <tr>
+              <td>$40 / hr</td>
+              <td class="num">$83,200</td>
+              <td class="num">$6,933</td>
+              <td class="net">$5,408 / mo</td>
+            </tr>
+            <tr>
+              <td>$50 / hr</td>
+              <td class="num">$104,000</td>
+              <td class="num">$8,667</td>
+              <td class="net">$6,760 / mo</td>
+            </tr>
+            <tr>
+              <td>$75 / hr</td>
+              <td class="num">$156,000</td>
+              <td class="num">$13,000</td>
+              <td class="net">$10,140 / mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>What Your Net Savings Rate Unlocks</h2>
+      <p>
+        Income pays the bills, but your <strong>savings rate</strong> determines how quickly work becomes optional:
+      </p>
+
+      <div class="tier-grid">
+        <div class="tier-card t1">
+          <div class="t-pct">10% – 15%</div>
+          <div class="t-name">Traditional Baseline</div>
+          <p>Covers a standard career timeline retiring in your mid-60s alongside Social Security or a state pension.</p>
+        </div>
+        <div class="tier-card t2">
+          <div class="t-pct">20% – 30%</div>
+          <div class="t-name">Strong Wealth Builder</div>
+          <p>Matches the classic <a href="/budget-50-30-20/">50/30/20 Budget</a> target and builds real flexibility to retire in your 50s.</p>
+        </div>
+        <div class="tier-card t3">
+          <div class="t-pct">35% – 50%+</div>
+          <div class="t-name">Accelerated FIRE Track</div>
+          <p>Drives rapid compounding—putting full Financial Independence within 15 to 23 years. Model it in our <a href="/fire-calculator/">FIRE Simulator</a>.</p>
+        </div>
+      </div>
+
+      <h3>4 Common Paycheck &amp; Savings Rate Blind Spots</h3>
+      <div class="blind-grid">
+        <div class="blind-card">
+          <h3>1. Confusing Marginal vs. Effective Tax Rate</h3>
+          <p>Being in the 22% or 24% federal bracket does <em>not</em> mean 24% of your entire salary goes to federal tax—only the top slice does. Find your true blended rate in our <a href="/tax-bracket-calculator/">Tax Bracket Calculator</a>.</p>
+        </div>
+        <div class="blind-card">
+          <h3>2. Unpaid Commuting &amp; Work Overhead</h3>
+          <p>A 40-hour job with a 1-hour daily commute plus $300/month in fuel and parking quietly drops your real hourly wage by 15%–25%. Measure the exact drag in our <a href="/true-hourly-wage/">True Hourly Wage Calculator</a>.</p>
+        </div>
+        <div class="blind-card">
+          <h3>3. Bi-Weekly "3-Paycheck Months"</h3>
+          <p>If you are paid bi-weekly (26 paychecks/year), budgeting strictly off two paychecks per month automatically creates two "extra" paychecks every year—an effortless way to boost your annual savings rate by ~7.7%.</p>
+        </div>
+        <div class="blind-card">
+          <h3>4. Counting Pre-Tax Retirement Contributions</h3>
+          <p>If your employer deducts 10% directly into a 401(k) or pension before your paycheck hits your bank, remember to include those contributions (and any employer match) when tracking your true total savings rate.</p>
         </div>
       </div>
     </section>
@@ -425,16 +644,42 @@
         </details>
         <details>
           <summary>What should I enter for Effective Tax Rate (%)?</summary>
-          <p>Use your total combined tax rate (income tax, social security/payroll taxes, and local taxes) divided by gross pay—not just your top marginal tax bracket. If you want to enter already-taxed net income, simply set Tax Rate to 0%.</p>
+          <p>Use your total combined tax rate (income tax, social security/payroll taxes, and state/local taxes) divided by gross pay—not just your top marginal tax bracket. If you want to enter already-taxed net income, simply set Tax Rate to 0%.</p>
         </details>
         <details>
-          <summary>How does my monthly savings translate into long-term wealth?</summary>
-          <p>Take your calculated monthly savings and plug it into our <a href="https://usefinmath.com/compound-calculator/" style="color: var(--accent);">Compound Growth Simulator</a> or <a href="https://usefinmath.com/fire-calculator/" style="color: var(--accent);">FIRE Simulator</a> to see how fast it compounds over 10–30 years.</p>
+          <summary>Should I calculate savings rate on gross or net income?</summary>
+          <p>Net (after-tax) income is usually more intuitive for monthly budgeting because you can only spend or save the money you keep. Just be consistent over time so you can track whether your savings rate is trending upward.</p>
         </details>
         <details>
           <summary>Why is my daily rate based on 5 workdays per week?</summary>
-          <p>For standard schedules, daily pay is calculated as Weekly Pay divided by 5 working days so you can accurately compare full-time roles with daily consulting rates.</p>
+          <p>For standard schedules, daily pay is calculated as Weekly Pay divided by 5 working days so you can accurately compare full-time roles with daily consulting or freelance rates.</p>
         </details>
+        <details>
+          <summary>How does my monthly savings translate into long-term wealth?</summary>
+          <p>Take your calculated monthly savings and plug it into our <a href="/compound-calculator/">Compound Growth Simulator</a> or <a href="/fire-calculator/">FIRE Simulator</a> to see how fast it compounds over 10–30 years in today's purchasing power.</p>
+        </details>
+        <details>
+          <summary>What if I am comparing two different job offers with bonuses and benefits?</summary>
+          <p>Use our <a href="/job-offer-comparator/">Job Offer &amp; Total Compensation Comparator</a> to weigh base salary, RSUs, retirement match, taxes, and city Cost of Living side by side.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card content-section">
+      <h2>Related Income &amp; Budgeting Simulators</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/true-hourly-wage/">
+          <strong>True Hourly Wage Calculator &rarr;</strong>
+          <span>Factor in commuting time, work expenses, and taxes to uncover your real hourly pay.</span>
+        </a>
+        <a class="related-card" href="/budget-50-30-20/">
+          <strong>50/30/20 Budget Calculator &rarr;</strong>
+          <span>Split your monthly net take-home pay across essentials, wants, and savings goals.</span>
+        </a>
+        <a class="related-card" href="/tax-bracket-calculator/">
+          <strong>Tax Bracket Calculator &rarr;</strong>
+          <span>Calculate your exact marginal vs. effective income tax rate before budgeting.</span>
+        </a>
       </div>
     </section>
 
