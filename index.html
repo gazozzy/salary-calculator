@@ -4,6 +4,7 @@
   <meta name="google-site-verification" content="3sCGxQMsgKL8AfselrK3Y4nYBHWYjf7Af1e7hR-f0sU" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
   <title>Salary, Hourly Wage &amp; Savings Rate Calculator — FinMath Tools</title>
   <meta name="description" content="Convert annual salary to hourly, daily, weekly, and monthly pay after taxes, and calculate your exact monthly savings rate." />
   <link rel="canonical" href="https://usefinmath.com/salary-calculator/" />
@@ -760,8 +761,10 @@
       els.statAnnSav.textContent = fmt(annualSavings, sym);
       els.statRate.textContent = savingsRate.toFixed(1) + "%";
 
-      const expPct = netMonthly > 0 ? Math.max(0, Math.min(100, (expenses / netMonthly) * 100)) : 100;
-      const savPct = 100 - expPct;
+      const expPct = netMonthly > 0
+        ? Math.max(0, Math.min(100, (expenses / netMonthly) * 100))
+        : (expenses > 0 ? 100 : 0);
+      const savPct = netMonthly > 0 ? (100 - expPct) : 0;
       els.barExp.style.width = expPct.toFixed(1) + "%";
       els.barSav.style.width = savPct.toFixed(1) + "%";
       els.lblExp.textContent = `Expenses: ${expPct.toFixed(0)}%`;
